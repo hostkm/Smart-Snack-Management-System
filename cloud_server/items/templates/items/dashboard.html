@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SSMS Dashboard</title>
+    <style>
+        body { font-family: Arial; padding: 20px; background: #f4f4f4; }
+        .card { background: white; padding: 15px; margin-bottom: 20px; border-radius: 8px; }
+        .warn { background: #ff4d4d; color: white; padding: 10px; border-radius: 5px; }
+        .normal { background: #4CAF50; color: white; padding: 10px; border-radius: 5px; }
+    </style>
+</head>
+
+<body>
+
+<h1>Smart Snack Management System</h1>
+
+<div class="card">
+    <h2>User Recommendations</h2>
+    <ul>
+        {% for key, value in users.items %}
+            <li><b>{{ key }}</b> → {{ value }}</li>
+        {% endfor %}
+    </ul>
+</div>
+
+<div class="card">
+    <h2>Trending Items</h2>
+    <ul>
+        {% for item in trend %}
+            <li>{{ item }}</li>
+        {% endfor %}
+    </ul>
+</div>
+
+<div class="card">
+    <h2>Machine Temperature</h2>
+    <p><b>{{ temperature }}°C</b></p>
+
+    {% if warning == "HIGH_TEMP" %}
+        <div class="warn">⚠ HIGH TEMPERATURE WARNING!</div>
+    {% else %}
+        <div class="normal">Temperature Normal</div>
+    {% endif %}
+</div>
+
+</body>
+</html>
